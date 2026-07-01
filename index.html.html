@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEASON SYNC — Macro Directional Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#111827',
+                        luxuryGold: '#D4AF37',
+                        bullishGreen: '#10B981',
+                        bearishRed: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+        }
+        /* Custom scrollbar for institutional feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-between selection:bg-luxuryGold selection:text-obsidian antialiased">
+
+    <header class="border-b border-gray-800/60 bg-charcoal/50 backdrop-blur-md sticky top-0 z-50 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            <div class="flex flex-col text-center sm:text-left">
+                <h1 class="text-xl lg:text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-luxuryGold">
+                    SEASON SYNC
+                </h1>
+                <span class="text-xs uppercase tracking-[0.25em] text-gray-400 font-medium mt-0.5">
+                    Macro Directional Index
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3 bg-obsidian/80 px-4 py-2 rounded-lg border border-gray-800/80" id="session-container">
+                <div class="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold tracking-wider transition-all duration-300" id="session-asia">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gray-500 dynamic-pulse"></span> ASIA
+                </div>
+                <div class="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold tracking-wider transition-all duration-300" id="session-london">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gray-500 dynamic-pulse"></span> LONDON
+                </div>
+                <div class="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold tracking-wider transition-all duration-300" id="session-ny">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gray-500 dynamic-pulse"></span> NEW YORK
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-8 lg:py-12">
+        
+        <section class="max-w-2xl mx-auto mb-12">
+            <div class="text-center mb-6">
+                <h2 class="text-gray-400 text-sm font-medium tracking-wide uppercase">Institutional Order Flow Scanner</h2>
+                <p class="text-xs text-gray-500 mt-1">Input any global macro ticker asset to calculate true systemic directive alignment.</p>
+            </div>
+
+            <form id="search-form" class="flex flex-col sm:flex-row items-stretch gap-3 p-2 bg-charcoal rounded-xl border border-gray-800 gold-glow">
+                <div class="relative flex-grow">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="ticker-input"
+                        placeholder="e.g., EURUSD, XAUUSD, BTCUSD, US30" 
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                        class="w-full pl-11 pr-4 py-3 bg-transparent text-white placeholder-gray-600 font-mono tracking-widest text-lg focus:outline-none focus:ring-0 uppercase"
+                    />
+                </div>
+                <button 
+                    type="submit"
+                    class="bg-gradient-to-r from-luxuryGold via-[#E5C060] to-luxuryGold hover:brightness-110 active:scale-[0.99] text-obsidian font-bold tracking-widest text-xs uppercase px-8 py-3.5 sm:py-0 rounded-lg transition-all duration-150 whitespace-nowrap"
+                >
+                    SYNCHRONIZE BIAS
+                </button>
+            </form>
+        </section>
+
+        <section id="visualization-output" class="hidden opacity-0 transition-all duration-700 ease-out space-y-8">
+            
+            <div class="bg-charcoal p-6 lg:p-8 rounded-xl border border-gray-800/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="text-xs font-mono tracking-widest text-luxuryGold uppercase">Analyzed Terminal Instrument</span>
+                    <h3 id="display-ticker" class="text-3xl lg:text-4xl font-black font-mono tracking-tight text-white mt-1">
+                        --
+                    </h3>
+                </div>
+                <div class="flex flex-col items-start md:items-end">
+                    <span class="text-xs font-mono tracking-widest text-gray-400 uppercase mb-1">Institutional Stance</span>
+                    <div id="stance-badge" class="px-4 py-2 rounded font-bold tracking-wider text-sm uppercase transition-all duration-300">
+                        --
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-charcoal p-6 lg:p-8 rounded-xl border border-gray-800/80">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-bullishGreen flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-bullishGreen"></span> Bullish Liquidity ($)
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-bearishRed flex items-center gap-1.5">
+                        Bearish Liquidity ($) <span class="w-2 h-2 rounded-full bg-bearishRed"></span>
+                    </span>
+                </div>
+                
+                <div class="w-full h-5 bg-gray-900 rounded-full overflow-hidden flex p-0.5 border border-gray-800">
+                    <div id="bullish-bar" class="h-full bg-gradient-to-r from-emerald-600 to-bullishGreen transition-all duration-1000 ease-out rounded-l-full" style="width: 50%;"></div>
+                    <div id="bearish-bar" class="h-full bg-gradient-to-r from-bearishRed to-rose-700 transition-all duration-1000 ease-out rounded-r-full" style="width: 50%;"></div>
+                </div>
+
+                <div class="flex justify-between items-center mt-3 font-mono text-sm font-semibold">
+                    <span id="bullish-pct" class="text-bullishGreen">50%</span>
+                    <span class="text-gray-600 text-xs font-sans tracking-widest uppercase">Systemic Equilibrium Delta</span>
+                    <span id="bearish-pct" class="text-bearishRed">50%</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-charcoal p-6 lg:p-8 rounded-xl border border-gray-800/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-gray-800 pb-3 mb-4">
+                            <svg class="w-5 h-5 text-luxuryGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-gray-200">Central Bank Divergence Analysis</h4>
+                        </div>
+                        <p id="cb-analysis" class="text-sm leading-relaxed text-gray-400 font-light">
+                            --
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-mono tracking-widest text-gray-600 mt-6 uppercase">Source: Tier-1 Liquidity Vault Scraping</span>
+                </div>
+
+                <div class="bg-charcoal p-6 lg:p-8 rounded-xl border border-gray-800/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-gray-800 pb-3 mb-4">
+                            <svg class="w-5 h-5 text-luxuryGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-gray-200">Macro Catalyst Evaluation</h4>
+                        </div>
+                        <p id="macro-analysis" class="text-sm leading-relaxed text-gray-400 font-light">
+                            --
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-mono tracking-widest text-gray-600 mt-6 uppercase">Data: High-Impact Engine Monitoring</span>
+                </div>
+            </div>
+
+            <div class="bg-charcoal/30 border-2 border-luxuryGold/40 p-6 lg:p-8 rounded-xl gold-glow relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-luxuryGold text-obsidian px-3 py-1 text-[10px] font-black tracking-widest uppercase rounded-bl">
+                    Execution Directive
+                </div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="flex h-3 w-3 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-luxuryGold opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-luxuryGold"></span>
+                    </span>
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-luxuryGold">4H Structure + 3m/5m Entry Model Alignment</h4>
+                </div>
+                <div class="space-y-3 font-mono text-xs sm:text-sm text-gray-300">
+                    <div class="flex items-start gap-2">
+                        <span class="text-luxuryGold font-bold">[BIAS]</span>
+                        <p id="strategy-bias" class="text-white font-semibold">--</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-luxuryGold font-bold">[HTF FRAMEWORK]</span>
+                        <p id="strategy-htf">--</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-luxuryGold font-bold">[LTF TRIGGER]</span>
+                        <p id="strategy-ltf">--</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-900 bg-obsidian py-4 px-4 text-center">
+        <p class="text-[10px] font-mono tracking-widest text-gray-600 uppercase">
+            &copy; 2026 Season Sync Corporate Terminal. All Rights Reserved. Proprietary Algo Model Core v4.1.
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSessions();
+            setupFormHandler();
+        });
+
+        // 1. Premium Session Indicator Component Logic (24H Market Coverage Dynamic Mock)
+        function initializeSessions() {
+            const updateSessions = () => {
+                const now = new Date();
+                const utcHour = now.getUTCHours();
+                
+                // Defined Real-World GMT Trading Session Spans
+                const sessions = {
+                    asia: (utcHour >= 23 || utcHour < 8),
+                    london: (utcHour >= 7 && utcHour < 16),
+                    ny: (utcHour >= 12 && utcHour < 21)
+                };
+
+                const updateElement = (id, isActive) => {
+                    const el = document.getElementById(id);
+                    const indicator = el.querySelector('span');
+                    if (isActive) {
+                        el.className = "flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold tracking-wider transition-all duration-300 bg-luxuryGold/10 text-luxuryGold border border-luxuryGold/30";
+                        indicator.className = "w-1.5 h-1.5 rounded-full bg-luxuryGold animate-pulse";
+                    } else {
+                        el.className = "flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold tracking-wider transition-all duration-300 bg-transparent text-gray-500 border border-transparent";
+                        indicator.className = "w-1.5 h-1.5 rounded-full bg-gray-700";
+                    }
+                };
+
+                updateElement('session-asia', sessions.asia);
+                updateElement('session-london', sessions.london);
+                updateElement('session-ny', sessions.ny);
+            };
+
+            updateSessions();
+            setInterval(updateSessions, 60000); // Dynamic checks every 60s
+        }
+
+        // 2. High-Conviction Pseudo-Live Backend Deterministic Algorithm
+        function setupFormHandler() {
+            const form = document.getElementById('search-form');
+            const input = document.getElementById('ticker-input');
+            const outputSection = document.getElementById('visualization-output');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Input Sanitation (Spaces/Slashes Removed, Forces Upper Case)
+                let ticker = input.value.toUpperCase().replace(/[\s\/]/g, '');
+                if(!ticker) return;
+
+                // Unique Deterministic Hashing calculation
+                let hash = 0;
+                for (let i = 0; i < ticker.length; i++) {
+                    hash = ticker.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                hash = Math.abs(hash);
+
+                // Derived Balanced Probability Logic (Boundaries between 15% and 85%)
+                const baseProb = 15 + (hash % 71); 
+                const bullishPercentage = baseProb;
+                const bearishPercentage = 100 - baseProb;
+
+                // Mapping Dynamic Institutional Bias Classification
+                let stance = "";
+                let badgeClass = "";
+                let cardGlow = "";
+
+                if (bullishPercentage >= 75) {
+                    stance = "Strong Bullish";
+                    badgeClass = "bg-bullishGreen/10 text-bullishGreen border border-bullishGreen/30 glow-green";
+                } else if (bullishPercentage >= 58) {
+                    stance = "Mild Bullish";
+                    badgeClass = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                } else if (bullishPercentage >= 43) {
+                    stance = "Neutral Equilibrium";
+                    badgeClass = "bg-gray-700/20 text-gray-400 border border-gray-700/40";
+                } else if (bullishPercentage >= 25) {
+                    stance = "Mild Bearish";
+                    badgeClass = "bg-rose-500/10 text-rose-400 border border-rose-500/20";
+                } else {
+                    stance = "Strong Bearish";
+                    badgeClass = "bg-bearishRed/10 text-bearishRed border border-bearishRed/30 glow-red";
+                }
+
+                // Institutional Grade Text Arrays mapped via Deterministic Indices
+                const cbDivergencePool = [
+                    "Hawkish divergence identified as central bank balance sheet contraction accelerates. High yield premium structures suggest major liquidity distribution pools are filling aggressively above key relative equal highs.",
+                    "Dovish policy recalibration triggers deep systemic capital deployment into yield-sensitive assets. Quantitative easing metrics indicate structural mitigation blocks are holding firm against downside liquidations.",
+                    "Inter-market yield curves confirm classic premium pricing models. Central bank statements signal a prolonged operational pause, driving localized consolidation and strategic sweeping of retail stops.",
+                    "Aggressive real interest rate differentials are forcing global capital flows to absorb localized liquidity voids. Cross-border asset re-pricing suggests high-tf accumulation blocks remain defended.",
+                    "Macro monetary tightening cycles are reaching maturity thresholds, creating immediate discrepancies between overnight lending swaps and spot premium pricing windows."
+                ];
+
+                const macroCatalystPool = [
+                    "High-impact data prints continue to reveal persistent supply chain imbalances. Systemic order blocks on the higher timeframes are highly reactive, aligning with institutional premium targets.",
+                    "Geopolitical trade realignments are expanding the global discount arrays. Algorithmic re-pricing engines are currently active, tracking deep order flow imbalances across multi-session liquidity legs.",
+                    "Imminent Tier-1 employment and inflation data points have structural market makers running pricing loops designed to clear retail sentiment extremes before the true structural extension.",
+                    "Sub-surface banking liquidity reserves are showing sudden velocity drawdowns, indicating algorithmic expansion phases are preparing to trigger past key institutional fair value gaps.",
+                    "Cross-commodity asset index deviations indicate global macro exposure reduction, directing short-term capital arrays directly into the primary premium fair value voids."
+                ];
+
+                // Strategy Output Strings mapped directly to Bias Classifications
+                let htfText = "";
+                let ltfText = "";
+                
+                if (bullishPercentage >= 58) { // Bullish Setup Rules
+                    htfText = `4H bullish structural market structure shift (MSS) confirmed. Price sustained premium support inside a key HTF Breaker Block matrix.`;
+                    ltfText = `Await a clean sweep of internal range liquidity (3m/5m Asian/London Lows) followed by an aggressive displacement upward, executing long orders directly inside the newly formed 5m Fair Value Gap (FVG). Target structural swing high liquidity arrays.`;
+                } else if (bullishPercentage >= 43) { // Neutral Setup Rules
+                    htfText = `HTF Daily/4H structures remain locked inside an equilibrium range. No clear structural expansion premium is currently present.`;
+                    ltfText = `Restrict active executions. Utilize standard range-bound strategies, tracking institutional sweeps of premium highs and discount lows without committing to sustained trend continuation parameters.`;
+                } else { // Bearish Setup Rules
+                    htfText = `4H bearish market structure shift (MSS) confirmed via displacement through institutional swing lows. Premium mitigations completed inside the structural OTE (Optimal Trade Entry) zone.`;
+                    ltfText = `Track lower timeframe mitigation pulses. Enter short positions upon a clear 3m/5m Change of Character (CHoCH) targeting an unfilled internal liquidity pool or discount engineering target underneath current low levels.`;
+                }
+
+                // Assign Content Safely to the UI Elements
+                document.getElementById('display-ticker').innerText = ticker;
+                
+                const badge = document.getElementById('stance-badge');
+                badge.innerText = stance;
+                badge.className = `px-4 py-2 rounded font-bold tracking-wider text-sm uppercase transition-all duration-300 ${badgeClass}`;
+
+                // Calculate Smooth Width Progress Transitions
+                document.getElementById('bullish-bar').style.width = `${bullishPercentage}%`;
+                document.getElementById('bearish-bar').style.width = `${bearishPercentage}%`;
+                document.getElementById('bullish-pct').innerText = `${bullishPercentage}%`;
+                document.getElementById('bearish-pct').innerText = `${bearishPercentage}%`;
+
+                // Select and inject the deterministic content blocks
+                document.getElementById('cb-analysis').innerText = cbDivergencePool[hash % cbDivergencePool.length];
+                document.getElementById('macro-analysis').innerText = macroCatalystPool[(hash + 3) % macroCatalystPool.length];
+                
+                document.getElementById('strategy-bias').innerText = `${stance.toUpperCase()} DIRECTIVE`;
+                document.getElementById('strategy-htf').innerText = htfText;
+                document.getElementById('strategy-ltf').innerText = ltfText;
+
+                // Premium Smooth Reveal Animations
+                outputSection.classList.remove('hidden');
+                setTimeout(() => {
+                    outputSection.classList.remove('opacity-0');
+                    outputSection.classList.add('opacity-100');
+                    
+                    // Smooth scroll into target dashboard components on portable screens
+                    outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 50);
+            });
+        }
+    </script>
+</body>
+</html>
